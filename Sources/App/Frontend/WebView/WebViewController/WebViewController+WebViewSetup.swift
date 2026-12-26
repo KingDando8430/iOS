@@ -72,6 +72,8 @@ extension WebViewController {
                 return
             }
 
+            reportDisplayedDashboard(cleanURL)
+
             userActivity?.webpageURL = cleanURL
             userActivity?.userInfo = [
                 RestorableStateKey.lastURL.rawValue: cleanURL,
@@ -93,5 +95,15 @@ extension WebViewController {
                 Current.settingsStore.lastActiveURLPath = Self.savedRelativePath(for: components)
             }
         }
+    }
+
+    /// Tells kiosk mode which page is on screen, for its dashboard sensor.
+    func reportDisplayedDashboard(_ url: URL) {
+        guard presentedPath == nil, let scheme = url.scheme, ["http", "https"].contains(scheme) else { return }
+        Current.kiosk.setDisplayedDashboard(.init(
+            path: url.path.isEmpty ? "/" : url.path,
+            serverIdentifier: server.identifier.rawValue,
+            owner: ObjectIdentifier(self)
+        ))
     }
 }

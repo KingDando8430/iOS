@@ -16,7 +16,10 @@ struct KioskView: View {
             appSettings: appSettings,
             onCameraOverlaySourceChange: Current.isCatalyst ? { screensaver.setCameraOverlaySource($0) } : nil
         )
-        .background(KioskActivityDetector { screensaver.recordActivity() })
+        .background(KioskActivityDetector {
+            screensaver.recordActivity()
+            kiosk.recordInteraction()
+        })
         .overlay(alignment: .bottomLeading) {
             if Current.isDebug {
                 debugWatermark

@@ -257,7 +257,8 @@ public class SensorContainer {
             reason: reason,
             dependencies: providerDependencies,
             location: location,
-            serverVersion: server.info.version
+            serverVersion: server.info.version,
+            serverIdentifier: server.identifier.rawValue
         )
 
         let generatedBatches = firstly {

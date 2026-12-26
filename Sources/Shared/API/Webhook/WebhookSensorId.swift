@@ -30,6 +30,7 @@ public enum WebhookSensorId: String, CaseIterable {
     case kioskBrightness
     case kioskVolume
     case kioskScreensaver
+    case kioskDashboard
     case cameraMotion
     case cameraStream
     case hingeAngle = "hinge_angle"

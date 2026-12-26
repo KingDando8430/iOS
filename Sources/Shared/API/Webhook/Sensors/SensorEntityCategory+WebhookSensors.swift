@@ -38,6 +38,7 @@ public extension SensorEntityCategory {
              .kioskBrightness,
              .kioskVolume,
              .kioskScreensaver,
+             .kioskDashboard,
              .cameraMotion,
              .cameraStream,
              .hingeAngle,

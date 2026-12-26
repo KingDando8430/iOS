@@ -485,6 +485,10 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         rememberFrontendSceneSession()
+        // A frontend coming back on screen may not navigate, so say again what it shows.
+        if let url = webView.url {
+            reportDisplayedDashboard(url)
+        }
         updateDatabaseAndPanels()
         updateWindowSceneTitle()
         updateFrontendParking()

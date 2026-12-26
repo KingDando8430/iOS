@@ -2160,6 +2160,7 @@
 				HingeObserver.swift,
 				HomeViewConfigurationTable.swift,
 				ImpactFeedbackGeneratorProtocol.swift,
+				KioskDisplayedDashboard.swift,
 				KioskModeManager.swift,
 				LocalizedManager.swift,
 				MatterWrapper.swift,

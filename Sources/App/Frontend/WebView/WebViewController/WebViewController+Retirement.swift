@@ -43,6 +43,7 @@ extension WebViewController {
 
         // A retired controller can stay around for as long as the scene manager has no other to hand out.
         stopKioskModeObservation()
+        Current.kiosk.clearDisplayedDashboard(reportedBy: ObjectIdentifier(self))
 
         // Straight to the web view, since `load(request:)` refuses from here on.
         webView?.load(URLRequest(url: URL(string: Self.blankPageURLString)!))

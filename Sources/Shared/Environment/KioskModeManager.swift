@@ -16,6 +16,10 @@ public final class KioskModeManager: ObservableObject {
     @Published public private(set) var settings: KioskSettings
     @Published public private(set) var isCameraOverlayVisible = false
     @Published public private(set) var isScreensaverVisible = false
+    /// The dashboard or page the web frontend shows, `nil` while no web frontend is up.
+    @Published public private(set) var displayedDashboard: KioskDisplayedDashboard?
+    /// When the screen was last touched while kiosk mode was running.
+    public private(set) var lastInteraction: Date?
 
     public var shouldKeepScreenOn: Bool {
         settings.enabled && settings.keepScreenOn
@@ -48,6 +52,30 @@ public final class KioskModeManager: ObservableObject {
     /// sensor can report whether the screensaver is on screen.
     public var screensaverVisiblePublisher: AnyPublisher<Bool, Never> {
         $isScreensaverVisible.eraseToAnyPublisher()
+    }
+
+    public var displayedDashboardPublisher: AnyPublisher<KioskDisplayedDashboard?, Never> {
+        $displayedDashboard.eraseToAnyPublisher()
+    }
+
+    /// Emits on every touch, many times a second: throttle before doing any work.
+    public var interactionPublisher: AnyPublisher<Void, Never> {
+        interactionSubject.eraseToAnyPublisher()
+    }
+
+    public func setDisplayedDashboard(_ dashboard: KioskDisplayedDashboard) {
+        displayedDashboard = dashboard
+    }
+
+    /// Forgets the dashboard when its frontend goes away, unless another frontend has reported since.
+    public func clearDisplayedDashboard(reportedBy owner: ObjectIdentifier) {
+        guard displayedDashboard?.owner == owner else { return }
+        displayedDashboard = nil
+    }
+
+    public func recordInteraction() {
+        lastInteraction = Current.date()
+        interactionSubject.send(())
     }
 
     public func requestScreensaver(_ command: KioskScreensaverCommand) {
@@ -164,6 +192,7 @@ public final class KioskModeManager: ObservableObject {
 
     private let screensaverCommandSubject = PassthroughSubject<KioskScreensaverCommand, Never>()
     private let screenBrightnessCommandSubject = PassthroughSubject<CGFloat, Never>()
+    private let interactionSubject = PassthroughSubject<Void, Never>()
     private var observation: AnyDatabaseCancellable?
     /// The kiosk `enabled` flag the sensor sync last saw, used to detect actual transitions.
     private var lastSyncedKioskEnabled: Bool

@@ -12,17 +12,21 @@ public struct SensorProviderRequest {
     public var dependencies: SensorProviderDependencies
     public var location: CLLocation?
     public var serverVersion: Version
+    /// The server these values are read for, so a sensor can keep one server's data away from the others.
+    public var serverIdentifier: String?
 
     public init(
         reason: Reason,
         dependencies: SensorProviderDependencies,
         location: CLLocation?,
-        serverVersion: Version
+        serverVersion: Version,
+        serverIdentifier: String? = nil
     ) {
         self.reason = reason
         self.dependencies = dependencies
         self.location = location
         self.serverVersion = serverVersion
+        self.serverIdentifier = serverIdentifier
     }
 
     var lastUpdateReason: String {
